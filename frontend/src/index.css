@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Theme tokens as CSS variables so components can use one set of utility
+  classes (bg-surface, text-primary, border-line, ...) that automatically
+  flip between the dark "ops console" look (default) and light mode,
+  toggled by adding/removing `.light` on <html> (see ThemeContext).
+*/
+:root {
+  --bg-app: #0B1120;
+  --bg-surface: #141B2D;
+  --bg-surface-2: #1A2338;
+  --border-line: #2A3550;
+  --text-primary: #E7ECF5;
+  --text-muted: #8B96AD;
+}
+
+html.light {
+  --bg-app: #F6F7FB;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #F0F2F8;
+  --border-line: #E3E7F0;
+  --text-primary: #101828;
+  --text-muted: #64748B;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bg-app { background-color: var(--bg-app); }
+.bg-surface { background-color: var(--bg-surface); }
+.bg-surface-2 { background-color: var(--bg-surface-2); }
+.border-line { border-color: var(--border-line); }
+.text-primary { color: var(--text-primary); }
+.text-muted { color: var(--text-muted); }
+
+/* Slim, unobtrusive scrollbars fitting the console aesthetic */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-line); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #3A4666; }
+
+/* Visible keyboard focus ring, kept even where we style away default outlines */
+:focus-visible {
+  outline: 2px solid #22D3C7;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

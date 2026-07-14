@@ -1,0 +1,27 @@
+from app.models.models import (  # noqa: F401
+    Branch,
+    Department,
+    User,
+    EngineerProfile,
+    Resume,
+    Ticket,
+    TicketHistory,
+    Assignment,
+    Performance,
+    ChatMessage,
+    Notification,
+    KnowledgeBase,
+    AuditLog,
+    Feedback,
+    SLARule,
+    Escalation,
+    Setting,
+)
+from app.models.enums import (  # noqa: F401
+    UserRole,
+    TicketCategory,
+    TicketPriority,
+    TicketStatus,
+    EscalationLevel,
+    NotificationType,
+)

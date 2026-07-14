@@ -1,0 +1,140 @@
+"""
+Small bundled labeled dataset used to train the TF-IDF + Logistic Regression
+ticket category classifier at application startup. This keeps the "AI" model
+real (it is genuinely fit on data, not a hardcoded if/else), while avoiding
+any large model download.
+
+In a real deployment this would be replaced/expanded with historical ticket
+data pulled from the `tickets` table (see app/ml/classifier.py `retrain()`).
+"""
+
+CATEGORY_EXAMPLES = {
+    "network": [
+        "my wifi is not working and keeps disconnecting",
+        "unable to connect to the office network",
+        "vpn connection keeps dropping every few minutes",
+        "internet is extremely slow on my laptop",
+        "ethernet cable not detected no network access",
+        "cannot access shared network drive from my pc",
+        "wifi router is not broadcasting the office ssid",
+        "network switch on the 3rd floor seems to be down",
+        "getting limited connectivity error on wifi",
+        "unable to ping the gateway from my workstation",
+        "lan connection is unstable and disconnects randomly",
+        "dns is not resolving internal hostnames",
+    ],
+    "hardware": [
+        "my laptop is not turning on at all",
+        "keyboard keys are not responding on my machine",
+        "monitor screen is flickering and showing lines",
+        "laptop battery drains within 30 minutes",
+        "mouse pointer is freezing intermittently",
+        "laptop is overheating and shutting down randomly",
+        "the charger port is loose and not charging device",
+        "hard disk is making clicking noise and slow",
+        "ram seems faulty system restarts unexpectedly",
+        "webcam is not being detected by the laptop",
+        "docking station is not powering the external monitor",
+        "laptop screen has a cracked display",
+    ],
+    "software": [
+        "excel keeps crashing when i open large files",
+        "unable to install the new crm application",
+        "outlook is not opening and shows an error",
+        "application freezes when exporting reports",
+        "software license activation is failing",
+        "windows update is stuck and not completing",
+        "the erp application throws a runtime error on login",
+        "browser crashes when opening the internal portal",
+        "unable to update the antivirus software",
+        "the accounting software shows a blank screen",
+        "application update failed with error code 1603",
+        "software keeps asking to reinstall every day",
+    ],
+    "printer": [
+        "printer on the 2nd floor is not printing anything",
+        "printer shows paper jam error repeatedly",
+        "unable to add network printer to my laptop",
+        "print quality is very poor with faded text",
+        "printer is out of toner and not detected",
+        "scanner attached to printer is not working",
+        "printer queue is stuck and jobs are not clearing",
+        "wireless printer keeps going offline",
+        "printer driver is missing after windows update",
+        "double sided printing option is not working",
+    ],
+    "security": [
+        "i received a suspicious phishing email asking for password",
+        "my account got locked after multiple failed login attempts",
+        "i think my laptop has a virus popping up ads",
+        "someone is trying to access my account from unknown device",
+        "antivirus detected a malware but could not remove it",
+        "i accidentally clicked a suspicious link in an email",
+        "need to reset my compromised account password urgently",
+        "ransomware warning appeared on my screen",
+        "unauthorized login attempt detected on my account",
+        "firewall is blocking a legitimate business application",
+    ],
+    "email": [
+        "not receiving any new emails since this morning",
+        "outlook is not syncing with the mail server",
+        "unable to send emails with large attachments",
+        "my email inbox storage is full and bouncing mails",
+        "emails are going to spam folder automatically",
+        "cannot access webmail from outside the office",
+        "distribution list emails are not being delivered",
+        "email signature is not updating in outlook",
+        "shared mailbox is not showing in my outlook",
+        "calendar invites are not being received via email",
+    ],
+    "cloud": [
+        "unable to upload files to the company onedrive",
+        "cloud storage sync is stuck at 0 percent",
+        "cannot access the shared google drive folder",
+        "aws console login is failing with mfa error",
+        "cloud backup job failed last night",
+        "unable to access files from sharepoint online",
+        "cloud vm instance is not starting up",
+        "file sharing link from cloud drive is broken",
+        "cloud storage quota exceeded warning received",
+        "unable to restore files from cloud backup",
+    ],
+    "database": [
+        "the application database connection is timing out",
+        "unable to run queries on the production database",
+        "database server is showing high cpu usage",
+        "data is missing from the customer records table",
+        "database backup job failed with an error",
+        "getting a deadlock error while updating records",
+        "database replication is lagging behind significantly",
+        "stored procedure is throwing a sql error",
+        "database disk space is almost full",
+        "unable to connect to the reporting database",
+    ],
+    "server": [
+        "the application server is not responding",
+        "internal web server is returning a 500 error",
+        "server room temperature alert has been triggered",
+        "file server share is not accessible from any pc",
+        "server reboot required after patch installation failed",
+        "server cpu usage is constantly at 100 percent",
+        "unable to ssh into the linux server",
+        "server disk is running out of storage space",
+        "load balancer is not distributing traffic correctly",
+        "server certificate has expired causing outages",
+    ],
+}
+
+# Keywords that push urgency up regardless of category — used by the priority engine.
+URGENCY_KEYWORDS = {
+    "high": [
+        "down", "cannot work", "can't work", "all users", "entire office", "production",
+        "urgent", "critical", "not working at all", "complete outage", "everyone",
+        "asap", "immediately", "blocked", "unable to work", "lost data", "security breach",
+        "ransomware", "virus", "hacked", "breach",
+    ],
+    "medium": [
+        "slow", "intermittent", "sometimes", "occasionally", "minor", "annoying",
+        "delay", "delayed", "affecting", "issue",
+    ],
+}
